@@ -32,7 +32,7 @@ function Slot({ slot, hasError }: SlotFieldProps) {
 
     return (
         <div
-            className={`relative flex h-14 w-11 items-center justify-center rounded-lg border bg-surface font-mono text-xl text-ink transition-all duration-150 ${borderColor} ${ring}`}
+            className={`relative flex h-14 w-9 sm:w-11 items-center justify-center rounded-lg border bg-surface font-mono text-xl text-ink transition-all duration-150 ${borderColor} ${ring}`}
         >
             {slot.char !== null && <span>{slot.char}</span>}
 
@@ -84,7 +84,7 @@ export function OTPFormField<T extends FieldValues>({
                         containerClassName="flex items-center gap-2 has-disabled:opacity-50"
                         render={({ slots }) => (
                             <>
-                                <div className="flex gap-2">
+                                <div className="flex gap-1.5 sm:gap-2">
                                     {slots.slice(0, length / 2).map((slot, index) => (
                                         <Slot key={index} slot={slot} hasError={hasError} />
                                     ))}
@@ -92,7 +92,7 @@ export function OTPFormField<T extends FieldValues>({
 
                                 <div className="h-px w-3 shrink-0 bg-line-strong" />
 
-                                <div className="flex gap-2">
+                                <div className="flex gap-1.5 sm:gap-2">
                                     {slots.slice(length / 2).map((slot, index) => (
                                         <Slot key={index} slot={slot} hasError={hasError} />
                                     ))}
