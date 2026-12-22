@@ -256,19 +256,8 @@
     }
 }
 
-/* Firma visual: tramo de ruta finca -> planta -> puerto */
+/* Firma visual: el nodo activo de una ruta */
 @layer utilities {
-    .route_line {
-        background-image: linear-gradient(
-            to bottom,
-            color-mix(in srgb, var(--color-canvas) 34%, transparent) 0 8px,
-            transparent 8px 16px
-        );
-        background-size: 1px 16px;
-        background-repeat: repeat-y;
-        animation: route_travel 1.6s linear infinite;
-    }
-
     .route_node_active {
         box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-primary) 55%, transparent);
         animation: route_pulse 2.6s ease-out infinite;
@@ -276,6 +265,11 @@
 
     .otp_caret {
         animation: otp_blink 1s steps(1) infinite;
+    }
+
+    /* Login: los camiones cruzan el patio de contenedores de punta a punta */
+    .yard_truck {
+        animation: yard_drive 60s linear infinite;
     }
 
     /* Asistente: la ruta del turno (asistente -> herramientas -> respuesta) */
@@ -301,6 +295,15 @@
     .assistant_ellipsis::after {
         content: "";
         animation: assistant_ellipsis 1.5s steps(4, end) infinite;
+    }
+}
+
+@keyframes yard_drive {
+    from {
+        transform: translateX(-420px);
+    }
+    to {
+        transform: translateX(2360px);
     }
 }
 
@@ -334,12 +337,6 @@
     50.01%,
     100% {
         opacity: 0;
-    }
-}
-
-@keyframes route_travel {
-    to {
-        background-position-y: 16px;
     }
 }
 
